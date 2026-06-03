@@ -1,11 +1,14 @@
 "use client";
 
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 import { Mail, MessageCircle, Code2, Globe2, Send } from "lucide-react";
+
 
 const contacts = [
   {
     label: "Email",
-    value: "masud921gmail.com",
+    value: "masud921@gmail.com",
     icon: Mail,
   },
   {
@@ -26,6 +29,37 @@ const contacts = [
 ];
 
 export default function ContactSection() {
+  const form = useRef(null);
+  const [loading, setLoading] = useState(false);
+
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setLoading(true);
+
+  const currentForm = e.currentTarget;
+
+  emailjs
+    .sendForm(
+      "service_w2v5oyr",
+      "template_p8ojpcs",
+      currentForm,
+      {
+        publicKey: "lUulvYXUT7cfbelyx",
+      }
+    )
+    .then(() => {
+      alert("Message sent successfully!");
+      currentForm.reset();
+    })
+    .catch((error) => {
+      console.error("EmailJS Error:", error);
+      alert(error?.text || "Failed to send message!");
+    })
+    .finally(() => {
+      setLoading(false);
+    });
+};
+
   return (
     <section
       id="contact"
@@ -34,7 +68,6 @@ export default function ContactSection() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#1e293b35_0%,transparent_70%)]" />
 
       <div className="relative z-10 mx-auto grid max-w-8xl gap-8 px-4 md:grid-cols-2 md:px-6">
-        {/* Left Side */}
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-[0.35em] text-violet-400">
             CONTACT
@@ -62,7 +95,9 @@ export default function ContactSection() {
 
                   <div>
                     <p className="text-sm text-slate-400">{item.label}</p>
-                    <p className="font-bold text-white">{item.value}</p>
+                    <p className="break-all font-bold text-white">
+                      {item.value}
+                    </p>
                   </div>
                 </div>
               );
@@ -70,15 +105,20 @@ export default function ContactSection() {
           </div>
         </div>
 
-        {/* Right Form */}
-        <form className="rounded-2xl border border-white/10 bg-[#0d1324] p-6 md:p-8">
+        <form
+          ref={form}
+          onSubmit={sendEmail}
+          className="rounded-2xl border border-white/10 bg-[#0d1324] p-6 md:p-8"
+        >
           <div className="mb-5">
             <label className="mb-2 block text-sm font-bold text-white">
               Name
             </label>
             <input
               type="text"
+              name="user_name"
               placeholder="Your name"
+              required
               className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-400 focus:border-cyan-400"
             />
           </div>
@@ -89,7 +129,9 @@ export default function ContactSection() {
             </label>
             <input
               type="email"
+              name="user_email"
               placeholder="you@example.com"
+              required
               className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-400 focus:border-cyan-400"
             />
           </div>
@@ -100,16 +142,19 @@ export default function ContactSection() {
             </label>
             <textarea
               rows={5}
+              name="message"
               placeholder="Tell me about your project"
+              required
               className="w-full resize-none rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none placeholder:text-slate-400 focus:border-cyan-400"
             />
           </div>
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-400 px-6 py-3 font-bold text-white shadow-lg shadow-violet-500/20 transition hover:opacity-90"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-400 px-6 py-3 font-bold text-white shadow-lg shadow-violet-500/20 transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Send Message
+            {loading ? "Sending..." : "Send Message"}
             <Send className="h-4 w-4" />
           </button>
         </form>

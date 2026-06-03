@@ -20,7 +20,7 @@ const projects = [
     title: "coursemeister.com",
     description: "Course learning platform with modern frontend, enrollment journeys, and admin tools.",
     tag: "LMS",
-    image: "/image/image2.png", 
+    image: "/image/image2.png",
     tech: ["Django", "React", "PostgreSQL"],
     liveUrl: "https://coursemeister.com",
     githubUrl: "#",
@@ -30,7 +30,7 @@ const projects = [
     title: "famhenna.shop",
     description: "E-commerce storefront optimized for product discovery, checkout, and conversion.",
     tag: "E-COMMERCE",
-    image: "/image/image1.png", 
+    image: "/image/image1.png",
     tech: ["Django", "React", "Tailwind"],
     liveUrl: "https://famhenna.shop",
     githubUrl: "#",
@@ -44,7 +44,7 @@ export default function ProjectsSection() {
       <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top,#1e293b40_0%,transparent_60%)]" />
 
       <div className="relative z-10 mx-auto max-w-[1530px] px-6 lg:px-10">
-        
+
         {/* Header Section */}
         <div className="mb-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
@@ -93,12 +93,11 @@ export default function ProjectsSection() {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   priority={index < 3}
-                  className="object-cover object-top opacity-95 transition-transform duration-500 hover:scale-[1.02]"
+                  className="object-cover object-[center_top] opacity-95 transition-transform duration-500 hover:scale-[1.02]"
                 />
-                {/* Soft Vignette Overlay */}
+
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0d1626]/20 via-transparent to-transparent pointer-events-none" />
-                
-                {/* Floating pill tag - Styled exactly like the image */}
+
                 <span className="absolute bottom-4 left-4 z-20 rounded-full bg-[#e2e8f0] px-3.5 py-1 text-[9px] font-black tracking-[0.15em] text-black uppercase shadow-md select-none">
                   {project.tag}
                 </span>

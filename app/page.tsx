@@ -1,9 +1,6 @@
 "use client";
-import { FaWhatsapp } from "react-icons/fa";
-import { motion } from "framer-motion";
-import Image from "next/image";
+import NextImage from "next/image";
 import { TypeAnimation } from "react-type-animation";
-import { Card } from "@/components/ui/card";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import TimelineSection from "@/components/TimelineSection";
@@ -12,8 +9,28 @@ import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
 import FooterSeaction from "@/components/FooterSeaction";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
+import CVDocument from "@/components/CVDocument";
+import { pdf } from "@react-pdf/renderer";
+
+
 
 export default function Home() {
+  const downloadCV = async () => {
+    try {
+      const blob = await pdf(<CVDocument />).toBlob();
+      const downloadUrl = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = "Masud-Hossain-CV.pdf";
+      link.click();
+
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    } catch (error) {
+      console.error("CV download failed:", error);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-black text-white">
       <section id="home" className="container mx-auto px-6 lg:px-20 py-20 bg-slate-900">
@@ -22,7 +39,7 @@ export default function Home() {
           {/* Left Content */}
           <div className="flex-1 text-center lg:text-left">
             <h3 className="text-lg text-cyan-400 mb-3">
-              Hello, I'm
+              Hello, I&apos;m
             </h3>
 
             <h1 className="text-5xl md:text-6xl font-bold mb-5">
@@ -65,7 +82,11 @@ export default function Home() {
                 Hire Me
               </a>
 
-              <button className="px-6 py-3 border border-cyan-500 hover:bg-cyan-500 rounded-lg font-semibold transition">
+              <button
+                type="button"
+                onClick={downloadCV}
+                className="cursor-pointer px-6 py-3 border border-cyan-500 hover:bg-cyan-500 rounded-lg font-semibold transition"
+              >
                 Download CV
               </button>
             </div>
@@ -76,7 +97,7 @@ export default function Home() {
               <div className="absolute inset-0 bg-cyan-500 blur-3xl opacity-30 rounded-full"></div>
 
               <div className="relative z-10 w-[350px] h-[350px] rounded-full overflow-hidden border-4 border-cyan-500">
-                <Image
+                <NextImage
                   src="/image/ed.jpeg"
                   alt="Developer"
                   fill
@@ -115,7 +136,7 @@ export default function Home() {
               </h2>
 
               <p className="mt-4 max-w-xl text-sm leading-6 text-slate-300"> {/* mt-10 থেকে mt-4 এবং text-lg থেকে text-sm */}
-                I'm a passionate Full Stack Web Developer with 3+ years of experience
+                I&apos;m a passionate Full Stack Web Developer with 3+ years of experience
                 building modern, scalable, and high-performance web applications for
                 real-world businesses.
               </p>
@@ -203,7 +224,6 @@ export default function Home() {
       </section>
 
       <WhatsAppWidget />
-     
     </main>
   );
 }
