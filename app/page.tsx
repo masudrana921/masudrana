@@ -1,6 +1,8 @@
 "use client";
 import NextImage from "next/image";
-import { TypeAnimation } from "react-type-animation";
+import { ArrowRight, Download } from "lucide-react";
+import { FaEnvelope, FaFacebook, FaGithub, FaLinkedin } from "react-icons/fa";
+import Header from "@/components/Header";
 import SkillsSection from "@/components/SkillsSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import TimelineSection from "@/components/TimelineSection";
@@ -32,83 +34,154 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white">
-      <section id="home" className="container mx-auto px-6 lg:px-20 py-20 bg-slate-900">
-        <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+    <main className="min-h-screen bg-[#050b14] text-white">
+      <Header />
 
-          {/* Left Content */}
-          <div className="flex-1 text-center lg:text-left">
-            <h3 className="text-lg text-cyan-400 mb-3">
-              Hello, I&apos;m
-            </h3>
+      <section
+        id="home"
+        className="relative overflow-hidden border-b border-white/10 bg-[#050b14]"
+      >
+        {/* Atmospheric background glow */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_48%,rgba(19,86,184,0.34),rgba(10,43,95,0.14)_42%,transparent_68%)]"
+          aria-hidden="true"
+        />
 
-            <h1 className="text-5xl md:text-6xl font-bold mb-5">
-              Masud Rana
-            </h1>
+        <div className="relative mx-auto max-w-7xl px-6 lg:px-12">
+          <div className="grid items-center gap-10 pt-12 lg:grid-cols-12 lg:gap-6 lg:pt-8">
+            {/* Left Content */}
+            <div className="pb-6 text-center lg:col-span-6 lg:py-20 lg:text-left">
+              <p className="inline-flex items-center gap-2 text-sm font-medium text-slate-300">
+                <span aria-hidden="true">👋</span>
+                <span>Hello, I&apos;m</span>
+              </p>
 
-            <TypeAnimation
-              sequence={[
-                "Frontend Developer",
-                2000,
-                "React Developer",
-                2000,
-                "Next.js Developer",
-                2000,
-                "Full Stack Developer",
-                2000,
-                "Python Developer",
-                2000,
-                "Django Developer",
-                2000,
-                "Django Rest Framework Developer",
-                2000,
-                "Flask Developer",
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              repeat={Infinity}
-              className="text-2xl md:text-4xl font-semibold text-cyan-400"
-            />
+              <h1 className="mt-3 text-5xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.08]">
+                Masud <span className="text-[#1e88ff]">Rana</span>
+              </h1>
 
-            <p className="mt-6 text-gray-400 max-w-xl">
-              I create modern, responsive and high-performance web
-              applications using React, Next.js and modern web
-              technologies.
-            </p>
+              <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                Full Stack Developer
+              </h2>
 
-            <div className="mt-8 flex flex-wrap gap-4 justify-center lg:justify-start">
-              <a href="#contact" className="px-6 py-3 bg-cyan-500 hover:bg-cyan-600 rounded-lg font-semibold transition">
-                Hire Me
-              </a>
+              <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-slate-300/85 sm:text-base lg:mx-0">
+                I build modern, fast and scalable web applications using React &amp;
+                Python (Django). Turning ideas into real products.
+              </p>
 
-              <button
-                type="button"
-                onClick={downloadCV}
-                className="cursor-pointer px-6 py-3 border border-cyan-500 hover:bg-cyan-500 rounded-lg font-semibold transition"
-              >
-                Download CV
-              </button>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1677ff] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(22,119,255,0.35)] transition hover:bg-[#2a86ff]"
+                >
+                  View My Projects
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={downloadCV}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-7 py-3.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.09]"
+                >
+                  Download CV
+                  <Download className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-8 flex items-center justify-center gap-5 lg:justify-start">
+                <a
+                  href="https://github.com/masudrana921"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="text-slate-200 transition hover:text-[#1e88ff]"
+                >
+                  <FaGithub size={22} />
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/masudranahc/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="text-slate-200 transition hover:text-[#1e88ff]"
+                >
+                  <FaLinkedin size={22} />
+                </a>
+
+                <a
+                  href="https://www.facebook.com/profile.php?id=61584190781950"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="text-slate-200 transition hover:text-[#1e88ff]"
+                >
+                  <FaFacebook size={22} />
+                </a>
+
+                <a
+                  href="mailto:masud921@gmail.com"
+                  aria-label="Email"
+                  className="text-slate-200 transition hover:text-[#1e88ff]"
+                >
+                  <FaEnvelope size={22} />
+                </a>
+              </div>
             </div>
-          </div>
 
-          <div className="flex-1 flex justify-center">
-            <div className="relative">
-              <div className="absolute inset-0 bg-cyan-500 blur-3xl opacity-30 rounded-full"></div>
-
-              <div className="relative z-10 w-[350px] h-[350px] rounded-full overflow-hidden border-4 border-cyan-500">
-                <NextImage
-                  src="/image/ed.jpeg"
-                  alt="Developer"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover"
+            {/* Right Portrait + Handwritten Tagline */}
+            <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+              <div className="relative flex w-full max-w-[480px] items-end justify-center lg:pr-16">
+                {/* Soft blue backlight behind portrait */}
+                <div
+                  className="pointer-events-none absolute bottom-6 left-1/2 h-80 w-80 -translate-x-1/2 rounded-full bg-[#1677ff]/25 blur-3xl"
+                  aria-hidden="true"
                 />
+
+                {/* Portrait */}
+                <div className="relative aspect-[4/5] w-[300px] sm:w-[360px] lg:w-[400px]">
+                  <NextImage
+                    src="/image/masud.jpeg"
+                    alt="Masud Rana"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 300px, (max-width: 1024px) 360px, 400px"
+                    className="object-cover object-top"
+                    style={{
+                      maskImage:
+                        "radial-gradient(ellipse 68% 90% at 50% 58%, black 58%, transparent 98%)",
+                      WebkitMaskImage:
+                        "radial-gradient(ellipse 68% 90% at 50% 58%, black 58%, transparent 98%)",
+                    }}
+                  />
+                </div>
+
+                {/* Handwritten Code / Build / Grow accent */}
+                <div
+                  className="pointer-events-none absolute right-1 top-[44%] z-20 hidden -translate-y-1/2 -rotate-6 select-none sm:block"
+                  aria-hidden="true"
+                >
+                  <div className="font-handwriting text-3xl leading-[1.05] tracking-wide lg:text-[2.35rem]">
+                    <span className="block text-[#58a6ff]">Code</span>
+                    <span className="block text-white">Build</span>
+                    <span className="block text-white">Grow</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 110 18"
+                    fill="none"
+                    className="mt-1 h-4 w-24 text-[#1e88ff]"
+                  >
+                    <path
+                      d="M4 13C34 5 76 3 106 7"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
               </div>
             </div>
           </div>
-
         </div>
       </section>
 

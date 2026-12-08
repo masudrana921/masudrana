@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Code2 } from "lucide-react";
 import Image from "next/image";
@@ -26,6 +27,26 @@ const projects = [
     githubUrl: "#",
   },
   {
+    domain: "APOLLOSCRAPERS.COM",
+    title: "apolloscrapers.com",
+    description: "Lead export SaaS to turn Apollo people, company, and mobile searches into clean CSV files.",
+    tag: "SAAS",
+    image: "/image/apolloscrapers.png",
+    tech: ["Next.js", "Python", "PostgreSQL"],
+    liveUrl: "https://apolloscrapers.com",
+    githubUrl: "#",
+  },
+  {
+    domain: "MAPSDADDY.COM",
+    title: "mapsdaddy.com",
+    description: "Google Maps lead scraper and contact enrichment platform with CSV and Excel export.",
+    tag: "LEAD GEN",
+    image: "/image/mapsdaddy.png",
+    tech: ["Next.js", "Python", "API"],
+    liveUrl: "https://mapsdaddy.com",
+    githubUrl: "#",
+  },
+  {
     domain: "FAMHENNA.SHOP",
     title: "famhenna.shop",
     description: "E-commerce storefront optimized for product discovery, checkout, and conversion.",
@@ -38,6 +59,9 @@ const projects = [
 ];
 
 export default function ProjectsSection() {
+  const [showAll, setShowAll] = useState(false);
+  const visibleProjects = showAll ? projects : projects.slice(0, 4);
+
   return (
     <section className="relative overflow-hidden bg-[#071125] py-14 text-white">
       {/* Background core gradient */}
@@ -55,14 +79,18 @@ export default function ProjectsSection() {
               Some Of My <span className="bg-gradient-to-r from-violet-400 to-indigo-500 bg-clip-text text-transparent">Recent Work</span>
             </h2>
           </div>
-          <button className="self-start rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium tracking-wide text-slate-300 backdrop-blur-md transition-all hover:bg-white/10 hover:text-white active:scale-95">
-            View All Projects
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="self-start cursor-pointer rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium tracking-wide text-slate-300 backdrop-blur-md transition-all hover:bg-white/10 hover:text-white active:scale-95"
+          >
+            {showAll ? "Show Featured (4)" : "View All Projects"}
           </button>
         </div>
 
-        {/* 3-Column Grid */}
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
+        {/* 4-Column Featured Grid */}
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.domain}
               initial={{ opacity: 0, y: 25 }}
@@ -91,8 +119,8 @@ export default function ProjectsSection() {
                   src={project.image}
                   alt={project.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  priority={index < 3}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                  priority={index < 4}
                   className="object-cover object-[center_top] opacity-95 transition-transform duration-500 hover:scale-[1.02]"
                 />
 
